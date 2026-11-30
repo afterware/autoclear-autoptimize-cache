@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:     Autoclear Autoptimize Cache
- * Plugin URI:      https://github.com/hyperpress/aocc
+ * Plugin Name:     Autoclear Autoptimize Cache (Afterware maintained)
+ * Plugin URI: https://afterware.io/plugins/autoclear-autoptimize-cache
  * Description:     A companion plugin for Autoptimize that automatically clears cache if it grows larger then selected size.
  * Author:          Theme Surgeons
  * Author URI:      https://themesurgeons.com/
@@ -9,7 +9,11 @@
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:     autoclear-autoptimize-cache
  * Domain Path:     /languages/
- * Version:         2.1.1
+ * Version: 2.1.1.1
+ * Afterware Changes: Modified by Afterware on 2026-11-17.
+ * Update URI: https://updates.afterware.io/autoclear-autoptimize-cache
+ * Requires at least: 6.8.3
+ * Requires PHP: 8.3.28
  *
  * WC requires: 	>=4.0.0
  * WC tested to: 	5.8
@@ -185,7 +189,7 @@ class AutoclearAutoptimizeCache {
 	public function autoclear_autoptimize_cache_settings_section_info() {
 		// Retrieve current cache size value
 		$autoclear_autoptimize_cache_stats = autoptimizeCache::stats();
-		$autoclear_autoptimize_cache_size = round( $autoclear_autoptimize_cache_stats[1]/1024/1024 ); // Calculate current cache size
+		$autoclear_autoptimize_cache_size = round( ( $autoclear_autoptimize_cache_stats[1] ?? 0 ) / MB_IN_BYTES ); // Calculate current cache size
 		//echo '<p><strong>Current cache size:</strong> $current_autoptimize_cache_size MB</p>', 'autoclear-autoptimize-cache';
 		//echo '<pre>'; print_r( _get_cron_array() ); echo '</pre>';
 		echo '<p><strong>';
@@ -197,7 +201,7 @@ class AutoclearAutoptimizeCache {
 
 		// Retrieve maximum cache size option value
 		$autoclear_autoptimize_cache_settings_options = get_option( 'autoclear_autoptimize_cache_settings_option_name' ); // Array of All Options
-		$autoclear_autoptimize_cache_file_size_0 = $autoclear_autoptimize_cache_settings_options['maximum_autoptimize_cache_file_size_0']; // Maximum Autoptimize cache file size
+		$autoclear_autoptimize_cache_file_size_0 = max( 1, (int) ( $autoclear_autoptimize_cache_settings_options['maximum_autoptimize_cache_file_size_0'] ?? 64 ) ); // Maximum Autoptimize cache file size
 		$max_cache_setting = $autoclear_autoptimize_cache_file_size_0;
 
 		echo '<p><strong>';
@@ -230,17 +234,16 @@ function autoclear_autoptimize_cache() {
 	if ( class_exists( 'autoptimizeCache' ) ) {
 		// Retrieve current cache size value
 		$current_autoptimize_cache_stats = autoptimizeCache::stats();
-		$current_autoptimize_cache_size = round( $current_autoptimize_cache_stats[1]/1024/1024 ); // Calculate current cache size
+		$current_autoptimize_cache_size = ( $current_autoptimize_cache_stats[1] ?? 0 ) / MB_IN_BYTES; // Calculate current cache size
 		// Retrieve maximum cache size option value
 		$autoclear_autoptimize_cache_settings_options = get_option( 'autoclear_autoptimize_cache_settings_option_name' ); // Array of All Options
-		$maximum_autoptimize_cache_file_size_0 = $autoclear_autoptimize_cache_settings_options['maximum_autoptimize_cache_file_size_0']; // Maximum Autoptimize cache file size
+		$maximum_autoptimize_cache_file_size_0 = max( 1, (int) ( $autoclear_autoptimize_cache_settings_options['maximum_autoptimize_cache_file_size_0'] ?? 64 ) ); // Maximum Autoptimize cache file size
 		$max_cache_setting = $maximum_autoptimize_cache_file_size_0;
 
 		// Check to see if autoptimize plugin installed and fires if conditions met.
 			
 		if ( $current_autoptimize_cache_size > $maximum_autoptimize_cache_file_size_0 ) {
 			autoptimizeCache::clearall();
-			header("Refresh:0"); # Refresh the page so that autoptimize can create new cache files and it does breaks the page after clearall.
 		}
 	}
 }

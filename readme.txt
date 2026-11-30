@@ -1,17 +1,20 @@
 # Autoclear Autoptimize Cache
+Requires PHP: 8.3.28
 
 Contributors: jteague
 Donate link: https://watsi.org/
 Tags: autoptimize, cache, pagespeed, utilities
-Requires at least: 4.0
-Tested up to: 5.8
-Stable tag: 2.1.1
+Requires at least: 6.8.3
+Tested up to: 7.1.5
+Stable tag: 2.1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Automatically clear Autoptimize cache if it grows larger then the allowed option.
 
 ## Description
+
+Afterware updated this readme on 2026-11-17. This is an independent Afterware-maintained fork.
 
 Autoptimize is a popular performance plugin for WordPress. Among other features, Autoptimize creates and builds cached versions of optimized asset files descreasing page loading times.
 
